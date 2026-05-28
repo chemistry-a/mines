@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Амины: полное учебное пособие | Органическая химия</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f1f8f5;
+            color: #1a2a2a;
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0b3b3f, #1b5e5a);
+            color: white;
+            padding: 2rem 2rem;
+            border-radius: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            letter-spacing: -0.5px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+        }
+
+        .sections-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        .section-btn {
+            background: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            color: #1b5e5a;
+            border: 1px solid #cfe9e4;
+        }
+        .section-btn:hover {
+            background: #1b5e5a;
+            color: white;
+            transform: translateY(-2px);
+            border-color: #1b5e5a;
+        }
+        .section-btn.active {
+            background: #0b3b3f;
+            color: white;
+            border-color: #0b3b3f;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .section-panel {
+            display: none;
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            animation: fadeIn 0.3s ease;
+        }
+        .section-panel.active-panel {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        h2 {
+            color: #0f4c44;
+            border-left: 6px solid #2c9c8c;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        h3 {
+            margin: 1.5rem 0 1rem;
+            color: #23665e;
+        }
+        h4 {
+            margin: 1rem 0 0.5rem;
+            color: #2c7a6e;
+        }
+        .card {
+            background: #fefdf8;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            margin: 1rem 0;
+            border: 1px solid #e0efea;
+        }
+        .info-block {
+            background: #eafaf7;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            border-left: 5px solid #1b5e5a;
+        }
+        .important-block {
+            background: #fff3e0;
+            border-left: 5px solid #e67e22;
+            padding: 0.8rem;
+            margin: 0.8rem 0;
+            border-radius: 0.8rem;
+            font-weight: 500;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: #fff;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        th, td {
+            border: 1px solid #cde2dc;
+            padding: 10px 12px;
+            vertical-align: top;
+            text-align: left;
+        }
+        th {
+            background: #daf4ef;
+            font-weight: 700;
+        }
+        .test-block, .chain-block, .theory-block {
+            background: #f8faf9;
+            border-radius: 1.2rem;
+            margin: 1rem 0;
+            padding: 1rem 1.2rem;
+            border-left: 6px solid #2c9c8c;
+        }
+        .btn-answer {
+            background: #e2f0ed;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            margin-top: 0.7rem;
+            cursor: pointer;
+            transition: 0.1s;
+            color: #1a4e48;
+        }
+        .btn-answer:hover {
+            background: #c2e0d9;
+            transform: scale(1.02);
+        }
+        .answer-text {
+            display: none;
+            margin-top: 0.8rem;
+            padding: 0.8rem;
+            background: #e9f3f0;
+            border-radius: 1rem;
+            color: #0c3e38;
+            font-weight: 500;
+            border-left: 3px solid #2c9c8c;
+        }
+        .answer-text.show {
+            display: block;
+        }
+        .formula {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            background: #f0f4f2;
+            display: inline-block;
+            padding: 0.1rem 0.4rem;
+            border-radius: 0.5rem;
+        }
+        .footnote {
+            font-size: 0.85rem;
+            color: #5b7c74;
+            margin-top: 0.5rem;
+        }
+        .options-group {
+            margin: 10px 0;
+        }
+        .options-group label {
+            margin-right: 15px;
+            display: inline-block;
+            cursor: pointer;
+        }
+        /* ДОБАВЛЕННЫЕ СТИЛИ ДЛЯ НОВЫХ РАЗДЕЛОВ */
+        .reaction-card {
+            background: #f8faf9;
+            border-radius: 1.2rem;
+            margin: 1.5rem 0;
+            padding: 1.2rem;
+            border-left: 6px solid #2c9c8c;
+        }
+        .literature-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .literature-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .literature-list li:before {
+            content: "📖";
+            position: absolute;
+            left: 0;
+        }
+        @media (max-width: 700px) {
+            body { padding: 12px; }
+            .section-panel { padding: 1.2rem; }
+            th, td { font-size: 0.85rem; }
+            .options-group label { display: block; margin-bottom: 5px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>🧪 Амины: полное учебное пособие</h1>
+        <p>Изомерия · Номенклатура · Свойства · Получение · Тесты · Цепочки</p>
+    </div>
+
+    <div class="sections-grid" id="navButtons">
+        <button class="section-btn" data-section="general">📘 Общая характеристика</button>
+        <button class="section-btn" data-section="isom">🔬 Номенклатура и изомерия</button>
+        <button class="section-btn" data-section="synthesis">⚗️ Методы получения</button>
+        <button class="section-btn" data-section="properties">🧪 Химические свойства</button>
+        <button class="section-btn" data-section="tasks">📝 Задания (превращения)</button>
+        <button class="section-btn" data-section="theory">❓ Вопросы для самоконтроля</button>
+        <button class="section-btn" data-section="tests">📝 Тестовые задания</button>
+        <button class="section-btn" data-section="chains">⛓️ Цепочки превращений</button>
+        <button class="section-btn" data-section="literature">📚 Литература</button>
+    </div>
+
+    <!-- 1. ОБЩАЯ ХАРАКТЕРИСТИКА -->
+    <div id="general" class="section-panel">
+        <h2>Общая характеристика аминов</h2>
+        <p><strong>Амины</strong> --- это органические вещества, которые являются производными аммиака. В аммиаке (NH₃) мы заменяем один, два или три атома водорода на углеводородные радикалы.</p>
+        <div class="info-block">
+            <p><strong>Примеры формул:</strong></p>
+            <p>- Если один радикал --- формула RNH₂ --- Метиламин (CH₃NH₂)</p>
+            <p>- Если два радикала --- формула R₂NH --- Диметиламин ((CH₃)₂NH)</p>
+            <p>- Если три радикала --- формула R₃N --- Триметиламин ((CH₃)₃N)</p>
+        </div>
+        <p><strong>Важно:</strong> из-за особого строения атома азота (наличие неопределённой электронной пары) амины ведут себя как основания. То есть они могут реагировать с кислотами, как обычная щёлочь, но только мягче.</p>
+        <p>Амины широко распространены в природе и играют важную роли в различных химических и биохимических процессах. Они входят в состав многих биологически активных веществ, включая: Алкалоиды, Аминокислоты, Витамины, Гормоны, лекарственные препараты. Кроме того, амины широко используются в промышленности при производстве красителей, полимерных материалов, фармацевтических веществ, пестицидов и синтетических волокон.</p>
+        <p><strong>Классификация аминов</strong> осуществляется по нескольким признакам, основными из которых являются число углеводородных радикалов, связанных с атомом азота, и природа этих радикалов.</p>
+    </div>
+
+    <!-- 2. НОМЕНКЛАТУРА И ИЗОМЕРИЯ -->
+    <div id="isom" class="section-panel">
+        <h2>Номенклатура и изомерия аминов</h2>
+        <p>У аминов бывают молекулы с одинаковой формулой, но разным строением. Это называется <strong><em>изомерия.</em></strong></p>
+        
+        <h3>А) Изомерия углеродного скелета (меняется «каркас»)</h3>
+        <p>Одна и та же формула --- а разные по разветвлённости цепочки. Пример для C₄H₉NH₂ (бутиламины):</p>
+        <table>
+            <tr><th>Название</th><th>Строение</th><th>Особенность</th></tr>
+            <tr><td>Бутиламин</td><td>CH₃--CH₂--CH₂--CH₂--NH₂</td><td>Прямая цепь</td>
+            <tr>
+            <tr><td>втор-Бутиламин</td><td>CH₃--CH₂--CH(NH₂)--CH₃</td><td>Аминогруппа у второго атома</td>
+            </tr>
+            <tr><td>Изобутиламин</td><td>(CH₃)₂CH--CH₂--NH₂</td><td>Разветвлённая цепь</td>
+            </tr>
+        </table>
+        <div class="important-block">!!! одна формула --- три разных вещества !!!</div>
+
+        <h3>Б) Изомерия положения аминогруппы (куда прицепили NH₂)</h3>
+        <p>Группа NH₂ может стоять у разных атомов углерода. Пример для C₃H₇NH₂:</p>
+        <p>- 1-аминопропан (его ещё называют пропиламин): NH₂ у первого углерода CH₃--CH₂--CH₂--NH₂</p>
+        <p>- 2-аминопропан (изопропиламин): NH₂ у второго углерода CH₃--CH(NH₂)--CH₃</p>
+        <div class="important-block">!!! одно и то же количество атомов --- а вещества разные !!!</div>
+
+        <h3>В) Изомерия по типу функциональной группы (какой амин --- первичный, вторичный, третичный)</h3>
+        <p>Здесь у атома азота разное количество радикалов. Возьмём формулу C₃H₉N:</p>
+        <table>
+            <tr><th>Тип амина</th><th>Пример</th><th>Строение</th></tr>
+            <tr><td>Первичный</td><td>Пропиламин</td><td>CH₃--CH₂--CH₂--NH₂</td>
+            </tr>
+            <tr><td>Вторичный</td><td>Метилэтиламин</td><td>CH₃--NH--C₂H₅</td>
+            </tr>
+            <tr><td>Третичный</td><td>Триметиламин</td><td>(CH₃)₃N</td>
+            </tr>
+        </table>
+        <div class="important-block">!!! Все три --- изомеры друг друга !!!</div>
+        <div class="important-block">!!! Одинаковая формула --- разное строение у азота!!!</div>
+
+        <h3>Г) Пространственная изомерия</h3>
+        <p>Иногда встречается и она. Если у амина атом углерода к которому прицеплены 4 разные группы, молекула может существовать в виде «зеркальных» форм --- <em>энантиомеров.</em></p>
+        
+        <h3>Номенклатура</h3>
+        <p>Названия аминов строятся по общим правилам, но главное, что нужно понять: всё зависит от того, что присоединено к атому азота. Сколько радикалов, какие они --- от этого и будет имя.</p>
+        <p><strong>Какие бывают названия?</strong> Тривиальные --- исторические, «народные». Например, анилин. Систематические --- образуются от названия соответствующего углеводорода с добавлением суффикса «-амин». При этом положение аминогруппы указывается номером атома углерода в главной цепи. Пример: CH₃--CH₂--NH₂ --- это этанамин (этан + амин). Для первичных аминов ароматического ряда часто используется традиционное название «анилин».</p>
+        <p><strong>Вторичные и третичные амины:</strong> Если радикалы одинаковые → приставки ди- (два) или три- (три). Если радикалы разные → перечисляем их в алфавитном порядке и добавляем «амин». Диэтиламин (C₂H₅--NH--C₂H₅), Триметиламин (CH₃--N--(CH₃)₂), Метилэтиламин (CH₃--NH--C₂H₅), Этилпропиламин (C₂H₅--NH--C₃H₇). Чтобы показать, что радикал именно при азоте (а не в цепи), используют значок N- (например, N-метиланилин).</p>
+    </div>
+
+    <!-- 3. МЕТОДЫ ПОЛУЧЕНИЯ -->
+    <div id="synthesis" class="section-panel">
+        <h2>Основные методы получения аминов</h2>
+        <p><strong>Вопросы по способам получения и химическим свойствам аминов (из документа):</strong></p>
+        <ul>
+            <li>Какие основные методы получения аминов используются в органической химии? → Реакции галогенпроизводных с аммиаком, восстановление нитросоединений, восстановление нитрилов, восстановление амидов, перегруппировка амидов (реакция Гофмана).</li>
+            <li>В чём заключается получение аминов из галогенпроизводных углеводородов? → Нуклеофильное замещение атома галогена на аминогруппу с использованием аммиака или аминов.</li>
+            <li>Какие типы аминов могут образовываться при реакции галогенпроизводных с аммиаком? → Первичные, вторичные и третичные амины, а также четвертичные аммонийные соли при дальнейшем алкилировании.</li>
+            <li>В чём состоит метод восстановления нитросоединений? → Нитросоединения восстанавливаются до первичных аминов с помощью водорода в присутствии катализатора или химических восстановителей.</li>
+            <li>Какие амины можно получить при восстановлении нитрилов? → Первичные амины с сохранением углеродного скелета молекулы, но с увеличением цепи на один атом углерода.</li>
+            <li>Как осуществляется получение аминов из амидов? → В ходе восстановления амидов карбонильная группа превращается в аминогруппу.</li>
+            <li>В чём заключается реакция Гофмана и какое значение она имеет? → Перегруппировка амидов с образованием первичных аминов с уменьшением углеродной цепи на один атом; используется в лабораторном синтезе аминов.</li>
+        </ul>
+        <div class="info-block">
+            <p><strong>Цепочка 1. Получение алифатического амина из алкана:</strong> CH₄ → CH₃Br → CH₃NH₂ → (CH₃)₂NH</p>
+            <p><strong>Цепочка 2. Получение анилина из бензола:</strong> C₆H₆ → C₆H₅NO₂ → C₆H₅NH₂</p>
+            <p><strong>Цепочка 3. Получение пропиламина из пропана:</strong> C₃H₈ → C₃H₇Cl → C₃H₇CN → C₃H₇CH₂NH₂ (бутиламин)</p>
+        </div>
+    </div>
+
+    <!-- 4. ХИМИЧЕСКИЕ СВОЙСТВА -->
+    <div id="properties" class="section-panel">
+        <h2>Химические свойства аминов</h2>
+        <table>
+            <tr><th>Химические свойства</th><th>Пример</th><th>Примечание</th></tr>
+            <tr><td>Основные свойства</td><td>1. Взаимодействие с водой: CH₃--NH₂ + H₂O ⇌ [CH₃--NH₃]⁺ + OH⁻<br>2. Взаимодействие с кислотами: CH₃--NH₂ + HCl → [CH₃--NH₃]⁺Cl⁻</td><td>С водой реагируют только алифатические амины (образуют щелочную среду). Ароматические амины (например, анилин) с водой практически не реагируют --- поэтому анилин не меняет окраску индикатора (лакмус не синеет, фенолфталеин не розовеет).</td>
+            </tr>
+            <tr><td>Нуклеофильные свойства</td><td>C₂H₅--NH₂ + CH₃--I → C₂H₅--NH--CH₃ + HI</td><td>Способность аминов атаковать положительно заряженные атомы за счёт свободной электронной пары азота. Сильнее всего у алифатических аминов (метиламин, этиламин), слабо выражены у ароматических (анилин).</td>
+            </tr>
+            <tr><td>Реакции с азотистой кислотой</td><td>1. Первичный амин: C₂H₅--NH₂ + HNO₂ → C₂H₅--OH + N₂↑<br>2. Вторичный амин: (CH₃)₂NH + HNO₂ → (CH₃)₂N--N=O + H₂O</td><td>Реакция с азотистой кислотой --- это способ «узнать» амин: по тому, выделяется ли газ, образуется ли масло или вообще ничего не происходит, можно понять, какой перед тобой амин (первичный, вторичный или третичный).</td>
+            </tr>
+            <tr><td>Реакции ароматических аминов</td><td>C₆H₅--NH₂ + HNO₂ + HCl → [C₆H₅--N≡N]⁺Cl⁻</td><td>Только первичные ароматические амины (как анилин) при реакции с азотистой кислотой на холоде дают соли диазония. Из этих солей потом делают яркие красители --- например, для тканей.</td>
+            </tr>
+            <tr><td>Окислительно-восстановительные реакции</td><td>C₆H₅--NH₂ + [O] → C₆H₅--N=O → окрашенные продукты</td><td>Ароматические амины (особенно анилин) легко окисляются на воздухе. Поэтому чистый анилин часто бывает жёлтым или коричневым --- это он постепенно реагирует с кислородом.</td>
+            </tr>
+            <tr><td>Качественные реакции (изонитрильная)</td><td>C₆H₅--NH₂ + CHCl₃ + 3KOH → C₆H₅--NC + 3KCl + 3H₂O</td><td>Это способ обнаружить первичный амин по характерному запаху. Если взять первичный амин, смешать с хлороформом и щёлочью, а потом нагреть --- появится очень неприятный запах (изонитрила). Вторичные и третичные амины так не реагируют.</td>
+            </tr>
+        </table>
+        
+        <h3>Качественные реакции (сводная таблица из документа)</h3>
+        <table>
+            <tr><th>Что определяет</th><th>Реакция</th><th>Признак</th></tr>
+            <tr><td>Первичный алифатический амин</td><td>С HNO₂</td><td>Выделяется газ N₂</td>
+            </tr>
+            <tr><td>Первичный ароматический амин</td><td>С HNO₂ + HCl на холоде</td><td>Соль диазония (красители)</td>
+            </tr>
+            <tr><td>Вторичный амин</td><td>С HNO₂</td><td>Нитрозамин (масло)</td>
+            </tr>
+            <tr><td>Любой первичный амин</td><td>С CHCl₃ + KOH (изонитрильная)</td><td>Отвратительный запах</td>
+            </tr>
+            <tr><td>Ароматические амины</td><td>Окисление на воздухе</td><td>Темнеют (желтеют, коричневеют)</td>
+            </tr>
+        </table>
+        
+        <div class="info-block">
+            <p><strong>Вывод:</strong> Амины очень похожи по поведению на аммиак NH₃, но радикалы делают их сильнее или слабее.</p>
+            <p><strong>Ацилирование</strong> --- надёжный способ доказать наличие аминогруппы.</p>
+        </div>
+    </div>
+
+    <!-- 5. НОВЫЙ РАЗДЕЛ: ЗАДАНИЯ (ПРЕВРАЩЕНИЯ) из Word документа -->
+    <div id="tasks" class="section-panel">
+        <h2>📝 Задания: химические превращения</h2>
+        <p><em>Реакции получения аминов и химические свойства</em></p>
+        
+        <h3>Реакции получения аминов</h3>
+        
+        <div class="reaction-card">
+            <p><strong>Реакция 1. Получение первичного алифатического амина из галогенпроизводного углеводорода:</strong></p>
+            <p><strong>Общая схема:</strong> R--Br + NH₃ → R--NH₂ + HBr <em>(галогенпроизводное + аммиак → первичный амин)</em></p>
+            <p><strong>Пример:</strong> CH₃CH₂Br + NH₃ → CH₃CH₂NH₂ + HBr <em>(бромэтан → этиламин)</em></p>
+            <p><strong>Задание:</strong> Напишите уравнение реакции получения пропиламина из 1-бромпропана.</p>
+            <button class="btn-answer" data-target="task1">Показать ответ</button>
+            <div id="task1" class="answer-text">CH₃CH₂CH₂Br + NH₃ → CH₃CH₂CH₂NH₂ + HBr<br><em>Образуется пропиламин</em></div>
+        </div>
+
+        <div class="reaction-card">
+            <p><strong>Реакция 2. Получение первичного ароматического амина из нитросоединения:</strong></p>
+            <p><strong>Общая схема:</strong> Ar--NO₂ → [H₂, кат.] → Ar--NH₂ <em>(нитробензол → восстановление → анилин)</em></p>
+            <p><strong>Пример:</strong> C₆H₅NO₂ + 3H₂ → [Ni] → C₆H₅NH₂ + 2H₂O <em>(нитробензол → анилин)</em></p>
+            <p><strong>Задание:</strong> Какое вещество образуется при восстановлении нитротолуола?</p>
+            <button class="btn-answer" data-target="task2">Показать ответ</button>
+            <div id="task2" class="answer-text">CH₃C₆H₄NO₂ + 3H₂ → [Ni] → CH₃C₆H₄NH₂ + 2H₂O<br><em>Образуется толуидин</em></div>
+        </div>
+
+        <div class="reaction-card">
+            <p><strong>Реакция 3. Получение первичного амина из нитрила:</strong></p>
+            <p><strong>Общая схема:</strong> R--C≡N → [H₂, Ni] → R--CH₂--NH₂ <em>(нитрил → восстановление → первичный амин с увеличением цепи на один атом углерода)</em></p>
+            <p><strong>Пример:</strong> CH₃CN + 2H₂ → [Ni] → CH₃CH₂NH₂ <em>(ацетонитрил → этиламин)</em></p>
+            <p><strong>Задание:</strong> Какой амин можно получить восстановлением пропионитрила CH₃CH₂CN?</p>
+            <button class="btn-answer" data-target="task3">Показать ответ</button>
+            <div id="task3" class="answer-text">CH₃CH₂CN + 2H₂ → [Ni] → CH₃CH₂CH₂NH₂<br><em>Образуется пропиламин</em></div>
+        </div>
+
+        <div class="reaction-card">
+            <p><strong>Реакция 4. Получение первичного амина из амида (реакция Гофмана):</strong></p>
+            <p><strong>Общая схема:</strong> R--CONH₂ + Br₂ + NaOH → R--NH₂ + NaBr + Na₂CO₃ <em>(амид → перегруппировка → первичный амин с укорочением углеродной цепи на один атом)</em></p>
+            <p><strong>Пример:</strong> CH₃CONH₂ + Br₂ + 4NaOH → CH₃NH₂ + 2NaBr + Na₂CO₃ + 2H₂O <em>(ацетамид → метиламин)</em></p>
+            <p><strong>Задание:</strong> Какой амин образуется из пропанамида CH₃CH₂CONH₂ по реакции Гофмана?</p>
+            <button class="btn-answer" data-target="task4">Показать ответ</button>
+            <div id="task4" class="answer-text">CH₃CH₂CONH₂ + Br₂ + 4NaOH → CH₃CH₂NH₂ + 2NaBr + Na₂CO₃ + 2H₂O<br><em>Образуется этиламин</em></div>
+        </div>
+
+        <h3>Реакции превращений, отражающие химические свойства аминов</h3>
+
+        <div class="reaction-card">
+            <p><strong>Реакция 1. Основные свойства аминов (образование соли аммония):</strong></p>
+            <p><strong>Общая схема:</strong> R--NH₂ + HCl → R--NH₃⁺Cl⁻ <em>(амин + кислота → соль аммония)</em></p>
+            <p><strong>Пример:</strong> CH₃NH₂ + HCl → CH₃NH₃Cl <em>(метиламин → хлорид метиламмония)</em></p>
+            <p><strong>Задание:</strong> Напишите реакцию взаимодействия этиламина с азотной кислотой.</p>
+            <button class="btn-answer" data-target="task5">Показать ответ</button>
+            <div id="task5" class="answer-text">C₂H₅NH₂ + HNO₃ → C₂H₅NH₃NO₃⁻<br><em>Образуется нитрат этиламмония</em></div>
+        </div>
+
+        <div class="reaction-card">
+            <p><strong>Реакция 2. Нуклеофильное алкилирование аминов:</strong></p>
+            <p><strong>Общая схема:</strong> R--NH₂ + R'--Br → R--NHR' + HBr → R--NR'₂ + HBr → [R--NR'₃]⁺Br⁻<br><em>(первичный → вторичный → третичный → четвертичная аммониевая соль)</em></p>
+            <p><strong>Пример:</strong> CH₃NH₂ + CH₃Br → (CH₃)₂NH + HBr <em>(метиламин → диметиламин)</em></p>
+            <p><strong>Задание:</strong> Составьте уравнение получения триэтиламина из этиламина.</p>
+            <button class="btn-answer" data-target="task6">Показать ответ</button>
+            <div id="task6" class="answer-text">C₂H₅NH₂ + C₂H₅Br → (C₂H₅)₂NH + HBr<br>(C₂H₅)₂NH + C₂H₅Br → (C₂H₅)₃N + HBr<br><em>Образуется триэтиламин</em></div>
+        </div>
+
+        <div class="reaction-card">
+            <p><strong>Реакция 3. Реакция аминов с азотистой кислотой:</strong></p>
+            <p>• Первичный алифатический амин: R--NH₂ + HNO₂ → R--N₂⁺ → разложение с выделением N₂</p>
+            <p>• Вторичный амин: R₂NH + HNO₂ → R₂N--NO (нитрозамин)</p>
+            <p>• Первичный ароматический амин: Ar--NH₂ + HNO₂ → Ar--N₂⁺Cl⁻ (стабильная диазосоль)</p>
+            <p><strong>Пример первичного алифатического амина:</strong> CH₃NH₂ + HNO₂ → CH₃OH + N₂ + H₂O <em>(метиламин → метанол)</em></p>
+            <p><strong>Задание:</strong> Что наблюдается при реакции первичных алифатических аминов с азотистой кислотой?</p>
+            <button class="btn-answer" data-target="task7">Показать ответ</button>
+            <div id="task7" class="answer-text">RNH₂ + HNO₂ → ROH + N₂ + H₂O<br><em>Выделяется азот (газ, шипение), образуется спирт</em></div>
+        </div>
+
+        <div class="reaction-card">
+            <p><strong>Реакция 4. Ацилирование аминов:</strong></p>
+            <p><strong>Общая схема:</strong> R--NH₂ + R'--COCl → R--NH--CO--R' + HCl <em>(образование амидов при взаимодействии амина с ацилхлоридом)</em></p>
+            <p><strong>Пример:</strong> CH₃NH₂ + CH₃COCl → CH₃NHCOCH₃ + HCl <em>(метиламин → N-метилацетамид)</em></p>
+            <p><strong>Задание:</strong> Напишите реакцию взаимодействия анилина с бензоилхлоридом.</p>
+            <button class="btn-answer" data-target="task8">Показать ответ</button>
+            <div id="task8" class="answer-text">C₆H₅NH₂ + C₆H₅COCl → C₆H₅NHCOC₆H₅ + HCl<br><em>Образуется бензанилид</em></div>
+        </div>
+    </div>
+
+    <!-- 6. ТЕОРЕТИЧЕСКИЕ ВОПРОСЫ -->
+    <div id="theory" class="section-panel">
+        <h2>Теоретические вопросы для самоконтроля</h2>
+        <h3>Вопросы по классификации и номенклатуре аминов</h3>
+        <div class="theory-block">1. Какие органические соединения называются аминами?<button class="btn-answer" data-target="th1">Ответ</button><div id="th1" class="answer-text">Амины --- это органические соединения, производные аммиака, в которых один, два или три атома водорода замещены углеводородными радикалами.</div></div>
+        <div class="theory-block">2. Чем амины являются производными и какая общая формула характерна для данного класса соединений?<button class="btn-answer" data-target="th2">Ответ</button><div id="th2" class="answer-text">Амины являются производными аммиака; общая формула: RNH₂ (первичные), R₂NH (вторичные), R₃N (третичные), где R --- углеводородный радикал.</div></div>
+        <div class="theory-block">3. Как классифицируются амины по числу углеводородных радикалов при атоме азота?<button class="btn-answer" data-target="th3">Ответ</button><div id="th3" class="answer-text">На первичные, вторичные и третичные амины.</div></div>
+        <div class="theory-block">4. В чём отличие первичных, вторичных и третичных аминов?<button class="btn-answer" data-target="th4">Ответ</button><div id="th4" class="answer-text">Первичные амины имеют один радикал при азоте, вторичные --- два, третичные --- три.</div></div>
+        <div class="theory-block">5. Как осуществляется классификация аминов по природе углеводородного радикала?<button class="btn-answer" data-target="th5">Ответ</button><div id="th5" class="answer-text">Разделение на алифатические, ароматические, алициклические и гетероциклические амины.</div></div>
+        <div class="theory-block">6. Чем отличаются алифатические и ароматические амины?<button class="btn-answer" data-target="th6">Ответ</button><div id="th6" class="answer-text">Алифатические амины содержат алкильные радикалы, ароматические --- арильные радикалы, непосредственно связанные с азотом.</div></div>
+        <div class="theory-block">7. Какие соединения относятся к гетероциклическим аминам?<button class="btn-answer" data-target="th7">Ответ</button><div id="th7" class="answer-text">Гетероциклические амины --- соединения, в молекуле которых атом азота входит в состав кольца.</div></div>
+        <div class="theory-block">8. В чём заключается систематическая номенклатура аминов?<button class="btn-answer" data-target="th8">Ответ</button><div id="th8" class="answer-text">Название образуется от соответствующего углеводорода с добавлением суффикса «-амин»; положение аминогруппы указывается номером атома углерода.</div></div>
+        <div class="theory-block">9. Как образуются названия первичных аминов?<button class="btn-answer" data-target="th9">Ответ</button><div id="th9" class="answer-text">От названия углеводорода + суффикс «-амин»; пример: CH₃--CH₂--NH₂ --- этанамин.</div></div>
+        <div class="theory-block">10. Как обозначаются заместители при атоме азота в номенклатуре вторичных и третичных аминов?<button class="btn-answer" data-target="th10">Ответ</button><div id="th10" class="answer-text">Через префикс «N-» указываются радикалы, соединённые с азотом; для симметричных используют «ди-» и «три-», для несимметричных --- перечисление радикалов в алфавитном порядке.</div></div>
+        
+        <h3>Вопросы по способам получения и химическим свойствам аминов</h3>
+        <div class="theory-block">1. Какие основные методы получения аминов используются в органической химии?<button class="btn-answer" data-target="p1">Ответ</button><div id="p1" class="answer-text">Реакции галогенпроизводных с аммиаком, восстановление нитросоединений, восстановление нитрилов, восстановление амидов, перегруппировка амидов (реакция Гофмана).</div></div>
+        <div class="theory-block">2. В чём заключается получение аминов из галогенпроизводных углеводородов?<button class="btn-answer" data-target="p2">Ответ</button><div id="p2" class="answer-text">Нуклеофильное замещение атома галогена на аминогруппу с использованием аммиака или аминов.</div></div>
+        <div class="theory-block">3. Какие типы аминов могут образовываться при реакции галогенпроизводных с аммиаком?<button class="btn-answer" data-target="p3">Ответ</button><div id="p3" class="answer-text">Первичные, вторичные и третичные амины, а также четвертичные аммонийные соли при дальнейшем алкилировании.</div></div>
+        <div class="theory-block">4. В чём состоит метод восстановления нитросоединений?<button class="btn-answer" data-target="p4">Ответ</button><div id="p4" class="answer-text">Нитросоединения восстанавливаются до первичных аминов с помощью водорода в присутствии катализатора или химических восстановителей.</div></div>
+        <div class="theory-block">5. Какие амины можно получить при восстановлении нитрилов?<button class="btn-answer" data-target="p5">Ответ</button><div id="p5" class="answer-text">Первичные амины с сохранением углеродного скелета молекулы, но с увеличением цепи на один атом углерода.</div></div>
+        <div class="theory-block">6. Как осуществляется получение аминов из амидов?<button class="btn-answer" data-target="p6">Ответ</button><div id="p6" class="answer-text">В ходе восстановления амидов карбонильная группа превращается в аминогруппу.</div></div>
+        <div class="theory-block">7. В чём заключается реакция Гофмана и какое значение она имеет?<button class="btn-answer" data-target="p7">Ответ</button><div id="p7" class="answer-text">Перегруппировка амидов с образованием первичных аминов с уменьшением углеродной цепи на один атом; используется в лабораторном синтезе аминов.</div></div>
+        <div class="theory-block">8. Какие свойства аминов обусловлены наличием неподелённой электронной пары на атоме азота?<button class="btn-answer" data-target="p8">Ответ</button><div id="p8" class="answer-text">Основные и нуклеофильные свойства, способность образовывать соли аммония и вступать в алкилирование и ацилирование.</div></div>
+        <div class="theory-block">9. Как проявляются основные свойства аминов?<button class="btn-answer" data-target="p9">Ответ</button><div id="p9" class="answer-text">Амины взаимодействуют с кислотами с образованием аммонийных солей.</div></div>
+        <div class="theory-block">10. Какие реакции подтверждают нуклеофильный характер аминов?<button class="btn-answer" data-target="p10">Ответ</button><div id="p10" class="answer-text">Реакции алкилирования, ацилирования и образование четвертичных аммонийных соединений.</div></div>
+        <div class="theory-block">11. Как амины взаимодействуют с кислотами?<button class="btn-answer" data-target="p11">Ответ</button><div id="p11" class="answer-text">Присоединяют протон и образуют соли аммония.</div></div>
+        <div class="theory-block">12. В чём различие реакций первичных, вторичных и третичных аминов с азотистой кислотой?<button class="btn-answer" data-target="p12">Ответ</button><div id="p12" class="answer-text">Первичные алифатические амины образуют нестойкие диазосоединения, вторичные --- нитрозамины, третичные обычно не реагируют; первичные ароматические амины образуют устойчивые соли диазония.</div></div>
+    </div>
+
+    <!-- 7. ТЕСТОВЫЕ ЗАДАНИЯ -->
+    <div id="tests" class="section-panel">
+        <h2>Тестовые задания по теме «Амины»</h2>
+        <div id="tests-container"></div>
+        <div id="matchings-container"></div>
+    </div>
+
+    <!-- 8. ЦЕПОЧКИ ПРЕВРАЩЕНИЙ -->
+    <div id="chains" class="section-panel">
+        <h2>Цепочки химических превращений</h2>
+        <div class="chain-block"><strong>Цепочка 1. Получение алифатического амина из алкана</strong><br>CH₄ → CH₃Br → CH₃NH₂ → (CH₃)₂NH<button class="btn-answer" data-target="ch1">Ответ</button><div id="ch1" class="answer-text">1. CH₄ + Br₂ (свет) → CH₃Br + HBr (бромирование метана)<br>2. CH₃Br + 2NH₃ → CH₃NH₂ + NH₄Br (нуклеофильное замещение)<br>3. CH₃NH₂ + CH₃Br → (CH₃)₂NH + HBr (алкилирование)</div></div>
+        <div class="chain-block"><strong>Цепочка 2. Получение анилина из бензола</strong><br>C₆H₆ → C₆H₅NO₂ → C₆H₅NH₂<button class="btn-answer" data-target="ch2">Ответ</button><div id="ch2" class="answer-text">1. C₆H₆ + HNO₃ (H₂SO₄ конц.) → C₆H₅NO₂ + H₂O (нитрование)<br>2. C₆H₅NO₂ + 3H₂ (Fe, HCl или катализатор) → C₆H₅NH₂ + 2H₂O (восстановление по Зинину)</div></div>
+        <div class="chain-block"><strong>Цепочка 3. Получение пропиламина из пропана</strong><br>C₃H₈ → C₃H₇Cl → C₃H₇CN → C₃H₇CH₂NH₂ (бутиламин)<button class="btn-answer" data-target="ch3">Ответ</button><div id="ch3" class="answer-text">1. C₃H₈ + Cl₂ (свет) → C₃H₇Cl + HCl (хлорирование)<br>2. C₃H₇Cl + KCN → C₃H₇CN + KCl (нуклеофильное замещение, получение нитрила)<br>3. C₃H₇CN + 2H₂ (Ni, t) → C₃H₇CH₂NH₂ (восстановление нитрила, цепь удлинилась)</div></div>
+        <div class="chain-block"><strong>Цепочка 4. Основные свойства и алкилирование</strong><br>CH₃NH₂ → [CH₃NH₃]⁺Cl⁻ → CH₃NH₂ → (CH₃)₂NH → [(CH₃)₄N]⁺Br⁻<button class="btn-answer" data-target="ch4">Ответ</button><div id="ch4" class="answer-text">1. CH₃NH₂ + HCl → [CH₃NH₃]⁺Cl⁻ (хлорид метиламмония, соль)<br>2. [CH₃NH₃]⁺Cl⁻ + NaOH → CH₃NH₂ + NaCl + H₂O (выделение свободного амина)<br>3. CH₃NH₂ + CH₃Br → (CH₃)₂NH + HBr (алкилирование до вторичного)<br>4. (CH₃)₂NH + 2CH₃Br → [(CH₃)₄N]⁺Br⁻ + HBr (алкилирование до четвертичной аммониевой соли)</div></div>
+        <div class="chain-block"><strong>Цепочка 5. Реакция с азотистой кислотой (алифатический ряд)</strong><br>C₂H₅NH₂ + HNO₂ → [X] → продукты разложения<button class="btn-answer" data-target="ch5">Ответ</button><div id="ch5" class="answer-text">C₂H₅NH₂ + HNO₂ → [C₂H₅N₂⁺] (неустойчивое диазосоединение) → C₂H₅OH + N₂↑ (этанол и азот)</div></div>
+    </div>
+<!-- 9. НОВЫЙ РАЗДЕЛ: ЛИТЕРАТУРА -->
+<div id="literature" class="section-panel">
+    <h2>📚 Рекомендуемая литература</h2>
+    <ul class="literature-list">
+        <li>Травень В. Ф. Органическая химия. — М.: Академкнига, 2016.</li>
+        <li>Макаревич М. А., Болдырев А. А. Органическая химия. Основные классы соединений. — М.: Просвещение, 2018.</li>
+        <li>Глинка Н. Л. Общая химия. — М.: Юрайт, 2020.</li>
+        <li>Кузьменко Н. Е., Еремин В. В., Попков В. А. Начала химии. Органическая химия. — М.: Дрофа, 2019.</li>
+    </ul>
+    <div class="card" style="margin-top: 1.5rem;">
+        <p>⭐ Данное учебное пособие составлено на основе указанных источников, а также лекционных материалов по органической химии.</p>
+    </div>
+</div>
+</div>
+
+<script>
+    // Переключение разделов (добавлены tasks и literature)
+    const sections = ['general', 'isom', 'synthesis', 'properties', 'tasks', 'theory', 'tests', 'chains', 'literature'];
+    const panels = {};
+    sections.forEach(id => { panels[id] = document.getElementById(id); });
+    function showSection(sectionId) {
+        sections.forEach(id => { if(panels[id]) panels[id].classList.remove('active-panel'); });
+        if(panels[sectionId]) panels[sectionId].classList.add('active-panel');
+        document.querySelectorAll('.section-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if(btn.getAttribute('data-section') === sectionId) btn.classList.add('active');
+        });
+    }
+    document.querySelectorAll('.section-btn').forEach(btn => {
+        btn.addEventListener('click', () => { const sec = btn.getAttribute('data-section'); if(sec) showSection(sec); });
+    });
+    showSection('general');
+
+    // Обработчик кнопок ответов
+    function handleAnswerButtons() {
+        document.querySelectorAll('.btn-answer').forEach(btn => {
+            btn.removeEventListener('click', answerClickHandler);
+            btn.addEventListener('click', answerClickHandler);
+        });
+    }
+    function answerClickHandler(e) {
+        e.stopPropagation();
+        const targetId = this.getAttribute('data-target');
+        if(targetId) {
+            const ansDiv = document.getElementById(targetId);
+            if(ansDiv) ansDiv.classList.toggle('show');
+        } else {
+            const parent = this.closest('.test-block, .chain-block, .theory-block, .card');
+            if(parent) {
+                const ans = parent.querySelector('.answer-text');
+                if(ans) ans.classList.toggle('show');
+            }
+        }
+    }
+    // 20 тестовых вопросов
+    const testData = [
+        { q: "Какая общая формула соответствует первичному амины?", opts: ["R₂NH", "RNH₂", "R₃N", "RNH"], correct: "RNH₂" },
+        { q: "К какому классу соединений относится анилин?", opts: ["Первичный алифатический амин", "Первичный ароматический амин", "Вторичный амин", "Третичный амин"], correct: "Первичный ароматический амин" },
+        { q: "Какой метод получения аминов включает восстановление нитросоединений?", opts: ["Нуклеофильное замещение галогенов", "Восстановление амидов", "Химическое восстановление нитросоединений", "Перегруппировка амидов"], correct: "Химическое восстановление нитросоединений" },
+        { q: "Какое свойство аминов обусловлено наличием неподелённой электронной пары на атоме азота?", opts: ["Только окислительные свойства", "Основные и нуклеофильные свойства", "Только кислотные свойства", "Радикальные свойства"], correct: "Основные и нуклеофильные свойства" },
+        { q: "Какая реакция характерна для первичных ароматических аминов с азотистой кислотой?", opts: ["Образование нитрозаминов", "Образование диазосолей", "Образование третичных аминов", "Нуклеофильное замещение"], correct: "Образование диазосолей" },
+        { q: "Какой тип гибридизации характерен для атома азота в молекулах алифатических аминов (например, метиламина)?", opts: ["sp", "sp²", "sp³", "sp³d"], correct: "sp³" },
+        { q: "Какое из перечисленных соединений является вторичным амином?", opts: ["CH₃-NH-CH₃", "(CH₃)₃N", "C₆H₅-NH₂", "CH₃-CH₂-NO₂"], correct: "CH₃-NH-CH₃" },
+        { q: "Какой тип изомерии НЕ характерен для аминов?", opts: ["Изомерия углеродного скелета", "Изомерия положения аминогруппы", "Геометрическая изомерия (цис-транс-изомерия)", "Межклассовая изомерия"], correct: "Геометрическая изомерия (цис-транс-изомерия)" },
+        { q: "Какое название соответствует соединению CH₃-CH₂-CH(NH₂)-CH₃ по систематической номенклатуре?", opts: ["2-аминобутан", "1-аминобутан", "Бутиламин", "Этилэтиламин"], correct: "2-аминобутан" },
+        { q: "Какое вещество образуется при взаимодействии анилина (C₆H₅NH₂) с соляной кислотой (HCl)?", opts: ["Нитробензол", "Хлорид фениламмония", "2,4,6-трихлоранилин", "Фенол"], correct: "Хлорид фениламмония" },
+        { q: "Почему алифатические амины являются более сильными основаниями, чем аммиак (NH₃)?", opts: ["Из-за меньшей молекулярной массы", "Из-за положительного индуктивного эффекта (+I) алкильных радикалов, повышающего электронную плотность на азоте", "Из-за способности к образованию более прочных водородных связей", "Из-за отрицательного индуктивного эффекта (-I) алкильных радикалов"], correct: "Из-за положительного индуктивного эффекта (+I) алкильных радикалов, повышающего электронную плотность на азоте" },
+        { q: "Что образуется при взаимодействии вторичного амина (R₂NH) с азотистой кислотой (HNO₂)?", opts: ["Соль диазония", "Азот (N₂) и спирт", "Нитрозамин (R₂N-NO)", "Амид"], correct: "Нитрозамин (R₂N-NO)" },
+        { q: "Какой реагент используется в реакции получения анилина из нитробензола (реакция Зинина)?", opts: ["Водород в присутствии катализатора (H₂, Ni) или металл + кислота (Fe + HCl)", "Водный раствор щелочи (NaOH)", "Хлор (Cl₂) на свету", "Аммиак (NH₃)"], correct: "Водород в присутствии катализатора (H₂, Ni) или металл + кислота (Fe + HCl)" },
+        { q: "Какое соединение является продуктом полного сгорания этиламина (C₂H₅NH₂)?", opts: ["CO₂, H₂O и N₂", "CO₂ и H₂O", "CO, H₂O и NH₃", "CO₂, H₂O и NO₂"], correct: "CO₂, H₂O и N₂" },
+        { q: "Какая реакция используется в промышленности для получения первичных аминов из карбоновых кислот через их амиды?", opts: ["Реакция Кучерова", "Реакция Вюрца", "Реакция Гофмана (перегруппировка амидов)", "Реакция Зинина"], correct: "Реакция Гофмана (перегруппировка амидов)" },
+        { q: "Какое свойство анилина (C₆H₅NH₂) отличает его от алифатических аминов?", opts: ["Более сильные основные свойства", "Более слабые основные свойства из-за взаимодействия неподеленной пары азота с π-электронами бензольного кольца", "Неспособность гореть", "Хорошая растворимость в воде"], correct: "Более слабые основные свойства из-за взаимодействия неподеленной пары азота с π-электронами бензольного кольца" },
+        { q: "Какое вещество образуется при восстановлении пропионитрила (CH₃-CH₂-C≡N)?", opts: ["Пропиламин", "Этиламин", "Пропанамин-1 (пропиламин)", "Анилин"], correct: "Пропанамин-1 (пропиламин)" },
+        { q: "Для чего используется реакция ацилирования аминов (например, с хлорангидридами кислот)?", opts: ["Для получения азокрасителей", "Для получения нитросоединений", "Для получения амидов, что часто используется для идентификации и защиты аминогруппы", "Для получения четвертичных аммониевых солей"], correct: "Для получения амидов, что часто используется для идентификации и защиты аминогруппы" },
+        { q: "Какой из перечисленных аминов будет иметь самую высокую температуру кипения?", opts: ["Триметиламин ((CH₃)₃N)", "Диметиламин ((CH₃)₂NH)", "Метиламин (CH₃NH₂)", "Пропиламин (C₃H₇NH₂)"], correct: "Пропиламин (C₃H₇NH₂)" },
+        { q: "Какое соединение является третичным амином?", opts: ["N-метиланилин", "Триэтиламин", "Этилендиамин", "Анилин"], correct: "Триэтиламин" }
+    ];
+    
+    const container = document.getElementById('tests-container');
+    if(container) {
+        container.innerHTML = '';
+        testData.forEach((item, idx) => {
+            const block = document.createElement('div');
+            block.className = 'test-block';
+            let optsHtml = `<div class="options-group">`;
+            item.opts.forEach(opt => { optsHtml += `<label><input type="radio" name="q${idx}" value="${opt}"> ${opt}</label> `; });
+            optsHtml += `</div>`;
+            block.innerHTML = `<p><strong>${idx+1}. ${item.q}</strong></p>${optsHtml}<button class="btn-answer" data-target="ans_t${idx}">Показать правильный ответ</button><div id="ans_t${idx}" class="answer-text"><strong>✅ Правильный ответ:</strong> ${item.correct}</div>`;
+            container.appendChild(block);
+        });
+    }
+    
+    // Задания на соответствие и последовательность (ВСЕ 12 ЗАДАНИЙ ПО ПОРЯДКУ)
+    const matchContainer = document.getElementById('matchings-container');
+    if(matchContainer) {
+        matchContainer.innerHTML = `<h3>Тесты на установление соответствия и последовательности</h3>
+        <div class="card"><strong>Задание 1:</strong> Установите соответствие между типом амина и его формулой. 1) Первичный, 2) Вторичный, 3) Третичный. (a) R₂NH, (b) RNH₂, (c) R₃N<button class="btn-answer" data-target="m1">Ответ</button><div id="m1" class="answer-text">1 --- b, 2 --- a, 3 --- c</div></div>
+        <div class="card"><strong>Задание 2:</strong> Установите соответствие между методом получения аминов и исходным веществом. 1) Нуклеофильное замещение, 2) Восстановление нитросоединений, 3) Восстановление нитрилов. (a) Нитросоединение, (b) Галогенпроизводное углеводорода, (c) Нитрил<button class="btn-answer" data-target="m2">Ответ</button><div id="m2" class="answer-text">1 --- b, 2 --- a, 3 --- c</div></div>
+        <div class="card"><strong>Задание 3 (последовательность):</strong> Расположите стадии получения первичного амина из нитросоединения в правильной последовательности: Подготовка нитросоединения, Восстановление нитросоединения, Изоляция амина.<button class="btn-answer" data-target="m3">Ответ</button><div id="m3" class="answer-text">1 → 2 → 3</div></div>
+        <div class="card"><strong>Задание 4:</strong> Установите соответствие между типом амина и его реакцией с HNO₂. 1) Первичный алифатический, 2) Вторичный, 3) Первичный ароматический. (a) Образование нестойкого диазосоединения, (b) Образование нитрозамина, (c) Образование стабильной соли диазония<button class="btn-answer" data-target="m4">Ответ</button><div id="m4" class="answer-text">1 --- a, 2 --- b, 3 --- c</div></div>
+        <div class="card"><strong>Задание 5:</strong> Установите соответствие между формулой соединения и его названием. 1) CH₃-NH-CH₃, 2) C₆H₅-NH₂, 3) CH₃-CH₂-NH₂, 4) (C₂H₅)₃N. (a) Этиламин, (b) Диметиламин, (c) Триэтиламин, (d) Анилин<button class="btn-answer" data-target="m5">Ответ</button><div id="m5" class="answer-text">1 --- b, 2 --- d, 3 --- a, 4 --- c</div></div>
+        <div class="card"><strong>Задание 6:</strong> Установите соответствие между исходным веществом и продуктом его восстановления. 1) Нитроэтан (C₂H₅-NO₂), 2) Ацетонитрил (CH₃-C≡N), 3) Формамид (H-C(O)-NH₂), 4) Нитробензол (C₆H₅-NO₂). (a) Этиламин, (b) Метиламин, (c) Анилин, (d) Этиламин (в реакции Гофмана цепь укорачивается)<button class="btn-answer" data-target="m6">Ответ</button><div id="m6" class="answer-text">1 --- a, 2 --- d, 3 --- b, 4 --- c</div></div>
+        <div class="card"><strong>Задание 7:</strong> Установите соответствие между реагентом и типом амина. 1) Первичный алифатический амин, 2) Вторичный амин, 3) Первичный ароматический амин, 4) Любой тип амина. (a) HNO₂ → нитрозамин, (b) HNO₂ → выделение N₂, (c) Ацилхлорид → амид, (d) HNO₂ → соль диазония<button class="btn-answer" data-target="m7">Ответ</button><div id="m7" class="answer-text">1 --- b, 2 --- a, 3 --- d, 4 --- c</div></div>
+        <div class="card"><strong>Задание 8:</strong> Установите соответствие между типом амина и его примером. 1) Гетероциклический амин, 2) Ароматический амин, 3) Третичный алифатический амин, 4) Вторичный амин. (a) (C₂H₅)₃N, (b) Пиридин (C₅H₅N), (c) CH₃-NH-CH₃, (d) C₆H₅-NH₂<button class="btn-answer" data-target="m8">Ответ</button><div id="m8" class="answer-text">1 --- b, 2 --- d, 3 --- a, 4 --- c</div></div>
+        <div class="card"><strong>Задание 9 (последовательность):</strong> Расположите стадии синтеза анилина из бензола в правильной последовательности: 1) Восстановление нитробензола, 2) Нитрование бензола, 3) Выделение и очистка анилина.<button class="btn-answer" data-target="m9">Ответ</button><div id="m9" class="answer-text">2 → 1 → 3</div></div>
+        <div class="card"><strong>Задание 10:</strong> Установите соответствие между названием соединения и его принадлежностью к классу по типу амина. 1) N,N-диметиланилин, 2) n-Толуидин (CH₃-C₆H₄-NH₂), 3) Метилпропиламин, 4) 2-Аминобутан. (a) Первичный амин, (b) Вторичный амин, (c) Третичный амин, (d) Ароматический амин<button class="btn-answer" data-target="m10">Ответ</button><div id="m10" class="answer-text">1 --- c (и ароматический), 2 --- a (и ароматический), 3 --- b, 4 --- a (и алифатический)</div></div>
+        <div class="card"><strong>Задание 11 (последовательность):</strong> Расположите следующие амины в порядке возрастания их основных свойств: Аммиак (NH₃), Анилин (C₆H₅NH₂), Диметиламин ((CH₃)₂NH), Метиламин (CH₃NH₂).<button class="btn-answer" data-target="m11">Ответ</button><div id="m11" class="answer-text">Анилин (самый слабый) < Аммиак < Метиламин < Диметиламин (самый сильный в газовой фазе)</div></div>
+        <div class="card"><strong>Задание 12:</strong> Установите соответствие между методом получения и итоговым изменением углеродного скелета. 1) Восстановление нитрилов, 2) Реакция Гофмана (из амида), 3) Нуклеофильное замещение (R-Br + NH₃), 4) Восстановление нитросоединений. (a) Уменьшение цепи на 1 атом C, (b) Без изменения скелета, (c) Увеличение цепи на 1 атом C, (d) Возможно образование смеси продуктов<button class="btn-answer" data-target="m12">Ответ</button><div id="m12" class="answer-text">1 --- c, 2 --- a, 3 --- b, 4 --- b</div></div>`;
+    }
+    
+    handleAnswerButtons();
+</script>
+</body>
+</html>
